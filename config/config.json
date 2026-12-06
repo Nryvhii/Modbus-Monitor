@@ -1,0 +1,39 @@
+{
+  "connections": [
+    {	
+      "id": "tcp_conn_1",
+      "type": "tcp",
+      "ip": "127.0.0.1",
+      "port": 502
+    },
+    {
+      "id": "rtu_conn_1",
+      "type": "rtu",
+      "port_name": "COM2",
+      "baud_rate": 9600,
+      "data_bits": 8,
+      "parity": "None",
+      "stop_bits": 1
+    }
+  ],
+  "tasks": [
+    {
+      "name": "TCP温度采集",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "start_address": 0,
+      "quantity": 7,
+      "function_code": 3,
+      "interval_ms": 1000
+    },
+    {
+      "name": "RTU压力采集",
+      "connection_id": "rtu_conn_1",
+      "slave_id": 2,
+      "start_address": 0,
+      "quantity": 5,
+      "function_code": 3,
+      "interval_ms": 1000
+    }
+  ]
+}

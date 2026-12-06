@@ -1,0 +1,28 @@
+第一天：
+1.把黑框框变成 UI 界面
+2.加入 QTimer 定时轮询
+3.引入 QCustomPlot 画实时曲线
+4.接入 SQLite 数据库 + 历史查询
+
+第二天：
+任务一：堵住内存泄漏的窟窿
+QTableWidget 泄漏：你代码里 ui->tableWidget->setItem(i, 0, new QTableWidgetItem(...))。每 500 毫秒就 new 20 个对象，跑一晚上电脑就卡死了。必须改成判断后再 setText（即：如果 item(i,1) 存在，只更新文字；不存在才 new）。
+QCustomPlot 数据点无限膨胀：你用了 xAxis->setRange 让屏幕只显示最新 30 个点。但在底层，graph(0) 里存的数据点是一直在增加的！跑一天，内存直接爆掉。
+解法：在每次 addData 时，限制数据点数量（比如调用 graph(0)->data()->removeBefore(m_xpoint - 100)，只保留最近 100 个点）。
+
+任务二：给数据库加“事务”
+
+任务三：加个“报警”功能
+
+任务四：加个“导出 CSV”按钮
+
+
+📊 第二步：给 QCustomPlot 换装（1小时）
+
+🔴 第三步：优化状态栏和报警（30分钟）
+状态栏的连接图标，如果觉得丑，换成文字加个带颜色的圆点。比如：<span style="color:green">●</span> 已连接，<span style="color:red">●</span> 未连接。
+
+
+
+📦 第四步：做好排版（30分钟）
+在 Qt Designer 里，把你界面的控件用 QHBoxLayout 和 QVBoxLayout 重新排一下，留出一点边距（Margin）。不要把所有控件挤成一团，大厂软件的特点就是“留白”。

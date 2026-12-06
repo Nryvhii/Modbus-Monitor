@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="connected">connect.jpg</file>
+        <file alias="disconnected">erroe.png</file>
+    </qresource>
+    <qresource prefix="/config">
+        <file>config/config.json</file>
+    </qresource>
+</RCC>
