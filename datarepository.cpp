@@ -14,48 +14,19 @@ DataRepository::DataRepository(QObject *parent) : QObject(parent)
 
 }
 
-void DataRepository::DataInsert(int startAddress, const QList<int> &values)
+void DataRepository::Select_History(int deviceid,QDateTime start,QDateTime end,int index)
 {
-    QDateTime sampletime = QDateTime::currentDateTime();
-    int total = values.count();
-    int addr = startAddress;
-    //数据库事务操作
+    QString sql = QString("SELECT sample_time,reg_value FROM temp_data "
+                              "WHERE device_id = ? AND reg_index = ? AND sample_time BETWEEN ? AND ? "
+                              "ORDER BY sample_time ASC");
     QSqlQuery query(db);
-    bool tranok = query.exec("START TRANSACTION");
-    if(!tranok){
-        qDebug() << "开启事务失败:" << db.lastError().text();
-        return;
-    }
-    QString sql = QString("INSERT INTO temp_data(sample_time,reg_index,reg_value) VALUES(?,?,?)");
-    query.prepare(sql);
-    bool allsuccess = true;
-    for(int i = 0; i < total; i++){
-        query.bindValue(0,sampletime);
-        query.bindValue(1,addr + i);
-        query.bindValue(2,values.value(i));
-        if(!query.exec()){
-            qDebug() << "单条插入失败:" << query.lastError().text();
-            allsuccess = false;
-            break;
-        }
-    }
-    if(allsuccess == true) db.commit();
-    else{
-        db.rollback();
-        qDebug() << "事务回滚，本轮数据全部放弃入库";
-    }
-}
-
-void DataRepository::Select_History(QDateTime start,QDateTime end,int index)
-{
-    QString sql = QString("SELECT sample_time,reg_value FROM temp_data WHERE reg_index = ? AND sample_time BETWEEN ? AND ? ORDER BY sample_time ASC");
-    QSqlQuery query;
     QList<int> value_list;
     QList<double> time_list;
     query.prepare(sql);
-    query.bindValue(0,index);
-    query.bindValue(1,start);
-    query.bindValue(2,end);
+    query.bindValue(0, deviceid);
+    query.bindValue(1,index);
+    query.bindValue(2,start);
+    query.bindValue(3,end);
     bool ret = query.exec();
     if(!ret){
         qDebug() << "查询出错" << query.lastError().text();;
@@ -76,14 +47,17 @@ void DataRepository::Select_History(QDateTime start,QDateTime end,int index)
     emit send_history_list(value_list,time_list);
 }
 
-void DataRepository::export_tabel(QDateTime start, QDateTime end,int index,QString filepath)
+void DataRepository::export_tabel(int deviceid,QDateTime start, QDateTime end,int index,QString filepath)
 {
-    QString sql = QString("SELECT sample_time,reg_value FROM temp_data WHERE reg_index = ? AND sample_time BETWEEN ? AND ? ORDER BY sample_time ASC");
-    QSqlQuery query;
+    QString sql = QString("SELECT sample_time,reg_value FROM temp_data "
+                              "WHERE device_id = ? AND reg_index = ? AND sample_time BETWEEN ? AND ? "
+                              "ORDER BY sample_time ASC");
+    QSqlQuery query(db);
     query.prepare(sql);
-    query.bindValue(0,index);
-    query.bindValue(1,start);
-    query.bindValue(2,end);
+    query.bindValue(0, deviceid);
+    query.bindValue(1,index);
+    query.bindValue(2,start);
+    query.bindValue(3,end);
     bool ret = query.exec();
     if(!ret){
         qDebug() << "查询出错" << query.lastError().text();;
@@ -104,4 +78,24 @@ void DataRepository::export_tabel(QDateTime start, QDateTime end,int index,QStri
     file.close();
     emit success_export(filepath);
 
+}
+
+void DataRepository::BatchInsert(const QList<DbCacheItem> &items)
+{
+    if (items.isEmpty()) return;
+        QSqlQuery query(db);
+        db.transaction(); // 开启事务
+        query.prepare("INSERT INTO temp_data(device_id,sample_time,reg_index,reg_value) VALUES(?,?,?,?)");
+
+        QDateTime now = QDateTime::currentDateTime();
+        for (const auto &item : items) {
+            for (int i = 0; i < item.vals.size(); ++i) {
+                query.bindValue(0, item.id);
+                query.bindValue(1, now);
+                query.bindValue(2, item.addr + i);
+                query.bindValue(3, item.vals[i]);
+                query.exec();
+            }
+        }
+        db.commit(); // 一次性提交，瞬间完成
 }

@@ -9,15 +9,17 @@
 #include <QDateTime>
 #include <QVariant>
 #include <QFile>
+#include <QMutex>
+#include "ConfigStructs.h"
 
 class DataRepository : public QObject
 {
     Q_OBJECT
 public:
     explicit DataRepository(QObject *parent = nullptr);
-    void DataInsert(int startAddress, const QList<int> &values);
-    void Select_History(QDateTime start,QDateTime end,int index);
-    void export_tabel(QDateTime start,QDateTime end,int index,QString filapath);
+    void Select_History(int deviceid,QDateTime start,QDateTime end,int index);
+    void export_tabel(int deviceid,QDateTime start,QDateTime end,int index,QString filapath);
+    void BatchInsert(const QList<DbCacheItem> &items);
 
 signals:
     void send_history_list(QList<int> value_list,QList<double> time_list);

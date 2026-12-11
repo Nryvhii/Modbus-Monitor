@@ -1,0 +1,61 @@
+{
+  "writes": [
+    {
+      "label": "启动",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "address": 10,
+      "value": 1,
+      "min": 0,
+      "max": 1,
+      "is_dangerous": false,
+      "is_bitfield": false
+    },
+    {
+      "label": "停止",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "address": 10,
+      "value": 0,
+      "min": 0,
+      "max": 1,
+      "is_dangerous": false,
+      "is_bitfield": false
+    },
+    {
+      "label": "急停复位",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "address": 7,
+      "value": 1,
+      "min": 0,
+      "max": 1,
+      "is_dangerous": true,
+      "is_bitfield": true,
+      "bit_index": 3
+    },
+    {
+      "label": "报警使能",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "address": 11,
+      "value": 1,
+      "min": 0,
+      "max": 1,
+      "is_dangerous": false,
+      "is_bitfield": true,
+      "bit_index": 0
+    },
+    {
+      "label": "设定目标温度",
+      "connection_id": "tcp_conn_1",
+      "slave_id": 1,
+      "address": 0,
+      "value": 500,
+      "min": -500,
+      "max": 5000,
+      "is_dangerous": false,
+      "is_bitfield": false
+    }
+  ]
+}

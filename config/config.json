@@ -1,12 +1,14 @@
 {
   "connections": [
     {	
+      "device_id": 1,
       "id": "tcp_conn_1",
       "type": "tcp",
       "ip": "127.0.0.1",
       "port": 502
     },
     {
+      "device_id": 2,
       "id": "rtu_conn_1",
       "type": "rtu",
       "port_name": "COM2",
@@ -14,6 +16,13 @@
       "data_bits": 8,
       "parity": "None",
       "stop_bits": 1
+    },
+    {
+      "device_id": 3,
+      "id": "rtu_conn_2",
+      "type": "rtu",
+      "port_name": "COM4",
+      "baud_rate": 9600
     }
   ],
   "tasks": [
@@ -22,9 +31,11 @@
       "connection_id": "tcp_conn_1",
       "slave_id": 1,
       "start_address": 0,
-      "quantity": 7,
+      "quantity": 10,
       "function_code": 3,
-      "interval_ms": 1000
+      "interval_ms": 1000,
+      "scale":0.1,
+      "alarm_limit": 400
     },
     {
       "name": "RTU压力采集",
@@ -33,7 +44,20 @@
       "start_address": 0,
       "quantity": 5,
       "function_code": 3,
-      "interval_ms": 1000
+      "interval_ms": 1000,
+      "scale":0.5,
+      "alarm_limit": 450
+    },
+    {
+      "name": "RTU设备3采集",
+      "connection_id": "rtu_conn_2",
+      "slave_id": 3,
+      "start_address": 0,
+      "quantity": 5,
+      "function_code": 3,
+      "interval_ms": 1000,
+      "scale":0.3,
+      "alarm_limit": 350
     }
   ]
 }

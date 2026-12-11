@@ -30,7 +30,8 @@ HEADERS += \
     devicetransport.h \
     jsonparser.h \
     mainwindow.h \
-    qcustomplot.h
+    qcustomplot.h \
+    WriteConfig.h
 
 FORMS += \
     mainwindow.ui

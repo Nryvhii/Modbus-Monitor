@@ -5,8 +5,8 @@ AlarmEngine::AlarmEngine(QObject *parent) : QObject(parent)
 
 }
 
-void AlarmEngine::iswarn(int value)
+void AlarmEngine::iswarn(double value,double alarm_limit)
 {
-    if(value >= 400) emit send_warn();
-    if(value < 400)  emit send_safe();
+    if(value >= alarm_limit) emit send_warn();
+    if(value < alarm_limit)  emit send_safe();
 }

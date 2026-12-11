@@ -17,15 +17,185 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="20,20">
+   <layout class="QVBoxLayout" name="verticalLayout_2" stretch="5,20,5,20">
+    <item>
+     <widget class="QWidget" name="widget_6" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayout_13">
+       <item>
+        <widget class="QPushButton" name="Config_connect">
+         <property name="text">
+          <string>一键连接</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="choose_connect">
+         <property name="editable">
+          <bool>false</bool>
+         </property>
+         <property name="currentText">
+          <string>TCP</string>
+         </property>
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>TCP</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>RTU</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_7" native="true">
+         <layout class="QHBoxLayout" name="horizontalLayout_12">
+          <item>
+           <widget class="QLabel" name="label_6">
+            <property name="text">
+             <string>设备ID:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="device_ID">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="SetMonitor">
+            <property name="text">
+             <string>开始监测</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QStackedWidget" name="SetConnect">
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <widget class="QWidget" name="page">
+          <layout class="QHBoxLayout" name="horizontalLayout_6">
+           <item>
+            <layout class="QVBoxLayout" name="verticalLayout_3">
+             <item>
+              <widget class="QWidget" name="IPwidget" native="true">
+               <layout class="QHBoxLayout" name="horizontalLayout_3">
+                <item>
+                 <widget class="QLabel" name="IP">
+                  <property name="text">
+                   <string>IP:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="SetIP"/>
+                </item>
+                <item>
+                 <widget class="QWidget" name="Portwidget" native="true">
+                  <layout class="QHBoxLayout" name="horizontalLayout_4">
+                   <item>
+                    <widget class="QLabel" name="Port">
+                     <property name="text">
+                      <string>Port:</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLineEdit" name="SetPort"/>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="page_2">
+          <layout class="QHBoxLayout" name="horizontalLayout_7">
+           <item>
+            <layout class="QGridLayout" name="gridLayout">
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_2">
+               <property name="text">
+                <string>波特率</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="0">
+              <widget class="QLabel" name="label">
+               <property name="text">
+                <string>串口名：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="Portcombo"/>
+             </item>
+             <item row="1" column="1">
+              <widget class="QComboBox" name="Baudratecombo"/>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
     <item>
      <widget class="QWidget" name="widget_up" native="true">
-      <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="100,100">
+      <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="20,20">
        <item>
-        <widget class="QCustomPlot" name="CustomPlot" native="true"/>
+        <widget class="QWidget" name="widget_9" native="true">
+         <layout class="QVBoxLayout" name="verticalLayout_4" stretch="0,5">
+          <item>
+           <widget class="QWidget" name="widget_10" native="true">
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <item>
+              <widget class="QLabel" name="label_7">
+               <property name="text">
+                <string>显示设备:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="Picture_device_selection">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCustomPlot" name="CustomPlot" native="true"/>
+          </item>
+         </layout>
+        </widget>
        </item>
        <item>
         <widget class="QTableWidget" name="tableWidget">
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SingleSelection</enum>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
          <property name="rowCount">
           <number>7</number>
          </property>
@@ -47,186 +217,170 @@
      </widget>
     </item>
     <item>
-     <widget class="QWidget" name="widget_down" native="true">
-      <layout class="QVBoxLayout" name="verticalLayout" stretch="10,20">
+     <widget class="QWidget" name="widget_8" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayout_14">
        <item>
-        <widget class="QWidget" name="widget_inner" native="true">
-         <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="20,10">
+        <widget class="QWidget" name="widget" native="true">
+         <layout class="QHBoxLayout" name="horizontalLayout">
           <item>
-           <widget class="QWidget" name="widget" native="true">
-            <layout class="QHBoxLayout" name="horizontalLayout">
+           <widget class="QDateTimeEdit" name="dateTimeStart">
+            <property name="dateTime">
+             <datetime>
+              <hour>11</hour>
+              <minute>46</minute>
+              <second>0</second>
+              <year>2026</year>
+              <month>12</month>
+              <day>10</day>
+             </datetime>
+            </property>
+            <property name="date">
+             <date>
+              <year>2026</year>
+              <month>12</month>
+              <day>10</day>
+             </date>
+            </property>
+            <property name="time">
+             <time>
+              <hour>11</hour>
+              <minute>46</minute>
+              <second>0</second>
+             </time>
+            </property>
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDateTimeEdit" name="dateTimeEnd">
+            <property name="date">
+             <date>
+              <year>2026</year>
+              <month>12</month>
+              <day>10</day>
+             </date>
+            </property>
+            <property name="time">
+             <time>
+              <hour>11</hour>
+              <minute>47</minute>
+              <second>0</second>
+             </time>
+            </property>
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="device_history">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="spinRegIndex">
+            <property name="maximum">
+             <number>10</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton">
+            <property name="text">
+             <string>查询历史</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="exportcsv">
+            <property name="text">
+             <string>导出数据</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget_down" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout" stretch="3,1">
+       <item>
+        <widget class="QCustomPlot" name="plotHistory" native="true"/>
+       </item>
+       <item>
+        <widget class="QWidget" name="widget_2" native="true">
+         <layout class="QHBoxLayout" name="horizontalLayout_8" stretch="0,2,2,1">
+          <item>
+           <widget class="QWidget" name="widget_5" native="true">
+            <layout class="QHBoxLayout" name="horizontalLayout_11">
              <item>
-              <widget class="QPushButton" name="SetMonitor">
+              <widget class="QLabel" name="label_5">
                <property name="text">
-                <string>开始监测</string>
+                <string>设备号:</string>
                </property>
               </widget>
              </item>
              <item>
-              <widget class="QDateTimeEdit" name="dateTimeStart">
-               <property name="dateTime">
-                <datetime>
-                 <hour>20</hour>
-                 <minute>30</minute>
-                 <second>0</second>
-                 <year>2026</year>
-                 <month>11</month>
-                 <day>29</day>
-                </datetime>
+              <widget class="QSpinBox" name="spinSlaveId">
+               <property name="minimum">
+                <number>1</number>
                </property>
-               <property name="calendarPopup">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QDateTimeEdit" name="dateTimeEnd">
-               <property name="date">
-                <date>
-                 <year>2026</year>
-                 <month>11</month>
-                 <day>29</day>
-                </date>
-               </property>
-               <property name="time">
-                <time>
-                 <hour>20</hour>
-                 <minute>31</minute>
-                 <second>0</second>
-                </time>
-               </property>
-               <property name="calendarPopup">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSpinBox" name="spinRegIndex">
                <property name="maximum">
-                <number>10</number>
+                <number>247</number>
                </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="pushButton">
-               <property name="text">
-                <string>查询历史</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="exportcsv">
-               <property name="text">
-                <string>导出数据</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QComboBox" name="choose_connect">
-               <property name="editable">
-                <bool>false</bool>
-               </property>
-               <property name="currentText">
-                <string>TCP</string>
-               </property>
-               <property name="currentIndex">
-                <number>0</number>
-               </property>
-               <item>
-                <property name="text">
-                 <string>TCP</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>RTU</string>
-                </property>
-               </item>
               </widget>
              </item>
             </layout>
            </widget>
           </item>
           <item>
-           <widget class="QStackedWidget" name="SetConnect">
-            <property name="currentIndex">
-             <number>0</number>
+           <widget class="QWidget" name="widget_3" native="true">
+            <layout class="QHBoxLayout" name="horizontalLayout_9">
+             <item>
+              <widget class="QLabel" name="label_3">
+               <property name="text">
+                <string>地址：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="AddrWrite"/>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="widget_4" native="true">
+            <layout class="QHBoxLayout" name="horizontalLayout_10" stretch="0,0">
+             <item>
+              <widget class="QLabel" name="label_4">
+               <property name="text">
+                <string>值:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="ValueWrite"/>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="StartWrite">
+            <property name="text">
+             <string>写入</string>
             </property>
-            <widget class="QWidget" name="page">
-             <layout class="QHBoxLayout" name="horizontalLayout_6">
-              <item>
-               <layout class="QVBoxLayout" name="verticalLayout_3">
-                <item>
-                 <widget class="QWidget" name="IPwidget" native="true">
-                  <layout class="QHBoxLayout" name="horizontalLayout_3">
-                   <item>
-                    <widget class="QLabel" name="IP">
-                     <property name="text">
-                      <string>IP:</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLineEdit" name="SetIP"/>
-                   </item>
-                   <item>
-                    <widget class="QWidget" name="Portwidget" native="true">
-                     <layout class="QHBoxLayout" name="horizontalLayout_4">
-                      <item>
-                       <widget class="QLabel" name="Port">
-                        <property name="text">
-                         <string>Port:</string>
-                        </property>
-                       </widget>
-                      </item>
-                      <item>
-                       <widget class="QLineEdit" name="SetPort"/>
-                      </item>
-                     </layout>
-                    </widget>
-                   </item>
-                  </layout>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-             </layout>
-            </widget>
-            <widget class="QWidget" name="page_2">
-             <layout class="QHBoxLayout" name="horizontalLayout_7">
-              <item>
-               <layout class="QGridLayout" name="gridLayout">
-                <item row="1" column="0">
-                 <widget class="QLabel" name="label_2">
-                  <property name="text">
-                   <string>波特率</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="0" column="0">
-                 <widget class="QLabel" name="label">
-                  <property name="text">
-                   <string>串口名：</string>
-                  </property>
-                 </widget>
-                </item>
-                <item row="0" column="1">
-                 <widget class="QComboBox" name="Portcombo"/>
-                </item>
-                <item row="1" column="1">
-                 <widget class="QComboBox" name="Baudratecombo"/>
-                </item>
-               </layout>
-              </item>
-             </layout>
-            </widget>
            </widget>
           </item>
          </layout>
         </widget>
-       </item>
-       <item>
-        <widget class="QCustomPlot" name="plotHistory" native="true"/>
        </item>
       </layout>
      </widget>

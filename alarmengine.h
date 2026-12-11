@@ -8,7 +8,7 @@ class AlarmEngine : public QObject
     Q_OBJECT
 public:
     explicit AlarmEngine(QObject *parent = nullptr);
-    void iswarn(int value);
+    void iswarn(double value,double alarm_limit);
 
 signals:
     void send_warn();
